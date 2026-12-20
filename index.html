@@ -167,7 +167,6 @@
     <button id="backBtn" class="btn-back" style="display:none;" onclick="goBack()">戻る</button>
   </header>
 
-  <!-- ① トップ画面 -->
   <section id="view-home" class="view active">
     <div class="menu-stack">
       <button class="btn-primary" onclick="openView('best')">ベスト枠を見る</button>
@@ -176,12 +175,10 @@
     </div>
   </section>
 
-  <!-- ② ベスト枠編集一覧 -->
   <section id="view-editList" class="view">
     <div id="editListContainer" class="song-list"></div>
   </section>
 
-  <!-- ③ 曲登録 / 編集フォーム -->
   <section id="view-form" class="view">
     <div class="form-box">
       <div>
@@ -202,7 +199,6 @@
     </div>
   </section>
 
-  <!-- ④ ベスト枠表示・登録結果画面 -->
   <section id="view-best" class="view">
     <div class="summary-card">
       <div class="summary-label">BEST 30 AVERAGE</div>
@@ -256,23 +252,26 @@
     return { label: "S未満", cls: "rank-low" };
   }
 
-  // 整数スケール計算（浮動小数点誤差回避）
   function calcSingleRating(chartConst, score) {
     const base = Math.round(Number(chartConst) * 10000);
     let add = 0;
+
     if (score >= 1009000) {
       add = 21500;
     } else if (score >= 1007500) {
-      add = 20000 + Math.floor((score - 1007500) / 100) * 100;
+      add = Math.min(21500, 20000 + Math.floor((score - 1007500) / 100) * 100);
     } else if (score >= 1005000) {
-      add = 15000 + Math.floor((score - 1005000) / 50) * 200;
+      add = 15000 + Math.floor((score - 1005000) / 50) * 100;
     } else if (score >= 1000000) {
       add = 10000 + Math.floor((score - 1000000) / 100) * 100;
+    } else if (score >= 990000) {
+      add = 6000 + Math.floor((score - 990000) / 250) * 100;
     } else if (score >= 975000) {
       add = Math.floor((score - 975000) / 250) * 100;
     } else {
       return 0;
     }
+
     return Math.floor((base + add) / 100) * 100;
   }
 
